@@ -236,6 +236,34 @@ interface UltimateUser extends User, PremiumAssets {
 }
 ```
 
+### Index Signatures
+
+Het kans soms voorkomen dat je nog niet weet wat de 'key name' van een value is of moet zijn om dit toch te typen kan je gebruik maken van index signatures hiermee kan je toch nieuwe values assignen en gebruiken; 
+
+```
+type Person = {
+  name: string;
+  address: {
+    country: string;
+    city: string;
+    [key: string]: any; <------- index signature
+  };
+};
+
+const person: Person = {
+  name: 'James',
+  address: {
+    country: 'Chile',
+    city: 'Santiago',
+  },
+};
+
+person.address.street = 'Example str. 123';
+person.address.postCode = 123;
+```
+
+Dus zonder de 'street' & 'postCode' the hebben getypt kunnen we deze toch manupuleren dit komt door het gebruik van de index signature. 
+
 ### Intersection Types
 
 Een andere manier om interfaces de extenden is met intersection types hiermee maak je een type alias doormiddel van meerder interfaces dit lijkt erg op de manier hierboven maar ziet er toch net iets anders uit. 
@@ -272,7 +300,6 @@ return `Hello World! ${PremiumUser.name} your price plan is ${PremiumUser.priceP
 ```
 
 Hierboven is de PremiumUser Type een samenvoeging van User en de PremiumAssets die een PremiumUser heeft. 
-
 
 
 ### Generic Object Types
@@ -313,5 +340,6 @@ Bronnen:
 
 * [https://www.typescriptlang.org/docs/handbook/2/objects.html](https://www.typescriptlang.org/docs/handbook/2/objects.html)
 * [https://react-typescript-cheatsheet.netlify.app/docs/basic/getting-started/hooks#usestate](https://react-typescript-cheatsheet.netlify.app/docs/basic/getting-started/hooks#usestate)
+* https://bobbyhadz.com/blog/typescript-type-nested-object
 
 
